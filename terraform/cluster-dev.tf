@@ -4,7 +4,7 @@ resource "azurerm_private_dns_zone" "dev_aks" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "dev_aks" {
-  name                  = "link-${azurerm_subnet.dev_aks.name}"
+  name                  = "link-${azurerm_subnet.dev.name}"
   resource_group_name   = azurerm_resource_group.rg.name
   private_dns_zone_name = azurerm_private_dns_zone.dev_aks.name
   virtual_network_id    = azurerm_virtual_network.dev.id
@@ -23,7 +23,7 @@ resource "azurerm_role_assignment" "dev_dns" {
 }
 
 resource "azurerm_role_assignment" "dev_network" {
-  scope                = azurerm_subnet.dev_aks.id
+  scope                = azurerm_subnet.dev.id
   role_definition_name = "Network Contributor"
   principal_id         = azurerm_user_assigned_identity.dev.principal_id
 }

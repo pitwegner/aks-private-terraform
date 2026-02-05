@@ -112,7 +112,7 @@ resource "azurerm_linux_virtual_machine" "wireguard" {
     version   = "latest"
   }
 
-  custom_data = data.template_cloudinit_config.wireguard.rendered
+  custom_data = data.cloudinit_config.wireguard.rendered
 
   # Prevent VM replacement when peer config changes
   lifecycle {

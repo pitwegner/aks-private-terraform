@@ -61,8 +61,8 @@ resource "azurerm_virtual_network_peering" "prd_to_vpn" {
 # Development AKS private DNS
 resource "azurerm_private_dns_zone_virtual_network_link" "vpn_dev_aks" {
   name                  = "link-vpn-dev-aks"
-  resource_group_name   = azurerm_resource_group.dev.name
-  private_dns_zone_name = azurerm_private_dns_zone.dev.name
+  resource_group_name   = azurerm_resource_group.rg.name
+  private_dns_zone_name = azurerm_private_dns_zone.dev_aks.name
   virtual_network_id    = azurerm_virtual_network.vpn.id
   registration_enabled  = false
 }
@@ -70,7 +70,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "vpn_dev_aks" {
 # Staging AKS private DNS
 resource "azurerm_private_dns_zone_virtual_network_link" "vpn_staging_aks" {
   name                  = "link-vpn-staging-aks"
-  resource_group_name   = azurerm_resource_group.staging.name
+  resource_group_name   = azurerm_resource_group.rg.name
   private_dns_zone_name = azurerm_private_dns_zone.staging_aks.name
   virtual_network_id    = azurerm_virtual_network.vpn.id
   registration_enabled  = false
@@ -79,7 +79,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "vpn_staging_aks" {
 # Production AKS private DNS
 resource "azurerm_private_dns_zone_virtual_network_link" "vpn_prod_aks" {
   name                  = "link-vpn-prod-aks"
-  resource_group_name   = azurerm_resource_group.prod.name
+  resource_group_name   = azurerm_resource_group.rg.name
   private_dns_zone_name = azurerm_private_dns_zone.prod_aks.name
   virtual_network_id    = azurerm_virtual_network.vpn.id
   registration_enabled  = false

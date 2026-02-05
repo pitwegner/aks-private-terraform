@@ -4,7 +4,7 @@ resource "azurerm_private_dns_zone" "staging_aks" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "staging_aks" {
-  name                  = "link-${azurerm_subnet.staging_aks.name}"
+  name                  = "link-${azurerm_subnet.stg.name}"
   resource_group_name   = azurerm_resource_group.rg.name
   private_dns_zone_name = azurerm_private_dns_zone.staging_aks.name
   virtual_network_id    = azurerm_virtual_network.stg.id
@@ -23,7 +23,7 @@ resource "azurerm_role_assignment" "staging_dns" {
 }
 
 resource "azurerm_role_assignment" "staging_network" {
-  scope                = azurerm_subnet.staging_aks.id
+  scope                = azurerm_subnet.stg.id
   role_definition_name = "Network Contributor"
   principal_id         = azurerm_user_assigned_identity.staging.principal_id
 }
